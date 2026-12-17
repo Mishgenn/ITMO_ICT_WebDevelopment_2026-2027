@@ -1,0 +1,849 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../../lr1/report/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Отчёт по ЛР № 2 - Веб-программирование. Зимин Михаил. K3341</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#no-2-django" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../.." title="Веб-программирование. Зимин Михаил. K3341" class="md-header__button md-logo" aria-label="Веб-программирование. Зимин Михаил. K3341" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Веб-программирование. Зимин Михаил. K3341
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Отчёт по ЛР № 2
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Веб-программирование. Зимин Михаил. K3341" class="md-nav__button md-logo" aria-label="Веб-программирование. Зимин Михаил. K3341" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Веб-программирование. Зимин Михаил. K3341
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lr1/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт по ЛР № 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт по ЛР № 2
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт по ЛР № 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Цель и задание
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2123" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практики 2.1–2.3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Практики 2.1–2.3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практика 2.1. Модели, админка и карточка владельца
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практика 2.2. Списки и формы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практика 2.3. Расширение модели пользователя
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Индивидуальная часть. Табло авиаперелётов
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Индивидуальная часть. Табло авиаперелётов">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Модель данных
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Интерфейсы и обработчики
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка в браузере
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вывод
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Цель и задание
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2123" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практики 2.1–2.3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Практики 2.1–2.3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практика 2.1. Модели, админка и карточка владельца
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практика 2.2. Списки и формы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практика 2.3. Расширение модели пользователя
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Индивидуальная часть. Табло авиаперелётов
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Индивидуальная часть. Табло авиаперелётов">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Модель данных
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Интерфейсы и обработчики
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка в браузере
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вывод
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="no-2-django">Лабораторная работа № 2. Простой сайт на Django</h1>
+<p><strong>Выполнил</strong> Зимин Михаил, группа K3341<br />
+<strong>Вариант 3</strong> «Табло авиаперелётов»</p>
+<h2 id="_1">Цель и задание</h2>
+<p>Освоить разработку сайта на Django с базой PostgreSQL. В практиках 2.1–2.3 требовалось сделать учебное приложение об автовладельцах. В индивидуальной части требовалось разработать табло рейсов с регистрацией пользователей, бронированием мест, отзывами и регистрацией пассажиров на рейс через Django Admin. В интерфейсе сайта также должна выводиться таблица пассажиров выбранного рейса. <a href="https://rendex85.github.io/ITMO_ICT_WebDevelopment_Docs/lab2/assignment/">Задание ЛР2</a></p>
+<p>Использованы Python 3.9.13, Django 3.2.25 и PostgreSQL 18. Страницы табло реализованы на Jinja2 и оформлены с помощью CSS. Учебный проект и табло запускаются отдельно. Таблицы табло размещены в схеме <code>lab2_flights</code> базы <code>lab2_practice</code>.</p>
+<h2 id="2123">Практики 2.1–2.3</h2>
+<h3 id="21">Практика 2.1. Модели, админка и карточка владельца</h3>
+<p>В проекте <code>django_project_zimin</code> создано приложение <code>project_first_app</code>. В моделях описаны автовладелец, автомобиль, владение и водительское удостоверение. Запись о владении связывает машину с владельцем и хранит даты начала и окончания владения. Удостоверение связано с владельцем и хранит номер, категорию и дату выдачи.</p>
+<p>Миграции создали таблицы в PostgreSQL. Модели зарегистрированы в Django Admin. Через админку добавлены два владельца, четыре машины и шесть записей о владении. Если одной машиной владели оба человека, их периоды владения не пересекались.</p>
+<p><img alt="Применение первой миграции в PostgreSQL" src="../images/practice-migrations.png" /></p>
+<p><em>Рисунок 1 — Успешное применение первой миграции приложения.</em></p>
+<p>Маршрут <code>/owner/&lt;id&gt;/</code> передаёт идентификатор функции <code>owner_detail</code>. Функция получает запись из базы и передаёт её в шаблон <code>owner.html</code>. Для отсутствующего идентификатора Django возвращает 404.</p>
+<p><img alt="Карточка Кирилла Орлова с идентификатором 3" src="../images/practice-owner-detail.png" /></p>
+<p><em>Рисунок 2 — Карточка владельца по идентификатору.</em></p>
+<h3 id="22">Практика 2.2. Списки и формы</h3>
+<p>Связь владельцев с автомобилями описана через <code>ManyToManyField</code> с параметром <code>through="Ownership"</code>. Это позволяет получить владельцев машины и сохранить даты для каждой записи о владении.</p>
+<table>
+<thead>
+<tr>
+<th>Интерфейс</th>
+<th>Реализация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Список владельцев</td>
+<td>Функция <code>owner_list</code> и шаблон <code>owner_list.html</code>. Имена в списке ведут на карточки.</td>
+</tr>
+<tr>
+<td>Добавление владельца</td>
+<td>Функция <code>owner_create</code>, форма <code>CarOwnerForm</code> и шаблон <code>owner_form.html</code>. После сохранения открывается карточка владельца.</td>
+</tr>
+<tr>
+<td>Список и карточка автомобиля</td>
+<td><code>CarListView</code> и <code>CarDetailView</code> используют <code>ListView</code> и <code>DetailView</code>.</td>
+</tr>
+<tr>
+<td>Добавление и редактирование автомобиля</td>
+<td><code>CarCreateView</code> и <code>CarUpdateView</code> используют общую форму <code>CarForm</code> и шаблон <code>car_form.html</code>.</td>
+</tr>
+<tr>
+<td>Удаление автомобиля</td>
+<td><code>CarDeleteView</code> выводит подтверждение. Запись удаляется при отправке формы методом POST.</td>
+</tr>
+</tbody>
+</table>
+<p>Через формы добавлены три новых владельца и три автомобиля. После проверки отмены и удаления отдельной тестовой машины в базе осталось шесть владельцев и семь автомобилей.</p>
+<p><img alt="Список из шести автовладельцев" src="../images/practice-owners.png" /></p>
+<p><em>Рисунок 3 — Список владельцев после добавления записей через форму.</em></p>
+<p><img alt="Список из семи автомобилей" src="../images/practice-cars.png" /></p>
+<p><em>Рисунок 4 — Список автомобилей с переходом к карточкам и форме добавления.</em></p>
+<h3 id="23">Практика 2.3. Расширение модели пользователя</h3>
+<p>Модель <code>User</code> наследуется от <code>AbstractUser</code>. Она хранит дату рождения, номер паспорта, домашний адрес и национальность. Профиль <code>CarOwner</code> связан с учётной записью через <code>OneToOneField</code>. Такая связь сохраняет прежние идентификаторы карточек и связи владельцев с автомобилями.</p>
+<p>При миграции для шести существующих владельцев созданы учётные записи, в которые перенесены имена, фамилии и даты рождения. Страницы списка и карточки получают данные из учётной записи через профиль. Форма на <code>/owners/add/</code> теперь создаёт пользователя с паролем и связанную запись владельца. Дополнительные поля доступны при просмотре и редактировании пользователя в Django Admin.</p>
+<p><img alt="Добавление дополнительных полей в модель пользователя" src="../images/practice-user-migration.png" /></p>
+<p><em>Рисунок 5 — Миграция с расширением модели пользователя.</em></p>
+<h2 id="_2">Индивидуальная часть. Табло авиаперелётов</h2>
+<h3 id="_3">Модель данных</h3>
+<table>
+<thead>
+<tr>
+<th>Модель</th>
+<th>Основные поля</th>
+<th>Связи и правила</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>User</code></td>
+<td>Логин, имя, фамилия, пароль, признак сотрудника</td>
+<td>Пользователь может бронировать места и писать отзывы. Признак <code>is_staff</code> даёт доступ к таблице пассажиров.</td>
+</tr>
+<tr>
+<td><code>Flight</code></td>
+<td>Номер рейса, авиакомпания, аэропорты и время вылета и прилёта, тип рейса, выход</td>
+<td>У рейса может быть несколько броней и отзывов. Время прилёта должно быть позже времени вылета.</td>
+</tr>
+<tr>
+<td><code>Reservation</code></td>
+<td>Рейс, пассажир, номер места, номер билета, статус регистрации</td>
+<td>Связывает рейс с пассажиром. Место на одном рейсе уникально. У пассажира может быть одна бронь на конкретный рейс. Для регистрации нужен номер билета.</td>
+</tr>
+<tr>
+<td><code>Review</code></td>
+<td>Рейс, автор, дата рейса, текст, оценка и время создания</td>
+<td>Связывает рейс с автором. Оценка от 1 до 10.</td>
+</tr>
+</tbody>
+</table>
+<p>Для демонстрации использовано 60 пронумерованных мест на рейс. Уникальность пары «рейс и место» обеспечивается ограничением PostgreSQL, поэтому одно место нельзя закрепить одновременно за двумя пассажирами.</p>
+<div class="highlight"><pre><span></span><code><span class="n">models</span><span class="o">.</span><span class="n">UniqueConstraint</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"flight"</span><span class="p">,</span> <span class="s2">"seat"</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"unique_flight_seat"</span><span class="p">)</span>
+<span class="n">models</span><span class="o">.</span><span class="n">UniqueConstraint</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"flight"</span><span class="p">,</span> <span class="s2">"passenger"</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"unique_flight_passenger"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="_4">Интерфейсы и обработчики</h3>
+<table>
+<thead>
+<tr>
+<th>Страница</th>
+<th>Обработчик или шаблон</th>
+<th>Что можно сделать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td><code>flight_list</code>, <code>board.html</code></td>
+<td>Просмотреть табло, найти рейс по номеру, авиакомпании или аэропорту, отфильтровать по типу и дате.</td>
+</tr>
+<tr>
+<td><code>/signup/</code> и <code>/login/</code></td>
+<td><code>signup</code>, <code>LoginView</code></td>
+<td>Зарегистрироваться и войти. Выход выполняется кнопкой в меню.</td>
+</tr>
+<tr>
+<td><code>/flights/&lt;id&gt;/</code></td>
+<td><code>flight_detail</code>, <code>detail.html</code></td>
+<td>Посмотреть маршрут, время, выход, число свободных мест и отзывы. Войти в форму бронирования или оставить отзыв.</td>
+</tr>
+<tr>
+<td><code>/flights/&lt;id&gt;/reserve/</code></td>
+<td><code>reservation_form</code>, <code>seat_form.html</code></td>
+<td>Выбрать свободное место и забронировать его.</td>
+</tr>
+<tr>
+<td><code>/reservations/</code></td>
+<td><code>my_reservations</code>, <code>reservations.html</code></td>
+<td>Посмотреть свои брони, статус регистрации и номер билета.</td>
+</tr>
+<tr>
+<td><code>/reservations/&lt;id&gt;/edit/</code> и <code>/reservations/&lt;id&gt;/delete/</code></td>
+<td><code>reservation_form</code> и <code>reservation_delete</code></td>
+<td>Изменить место или удалить свою бронь с подтверждением.</td>
+</tr>
+<tr>
+<td><code>/admin/</code></td>
+<td>Django Admin</td>
+<td>Управлять рейсами и бронями. Для регистрации пассажира сотрудник открывает бронь, вводит номер билета и отмечает регистрацию.</td>
+</tr>
+<tr>
+<td><code>/flights/&lt;id&gt;/passengers/</code></td>
+<td><code>passengers</code>, <code>passengers.html</code></td>
+<td>Увидеть всех пассажиров выбранного рейса, места, номера билетов и статусы регистрации. Страница доступна сотрудникам.</td>
+</tr>
+</tbody>
+</table>
+<p>На табло отбор выполняется до разбиения списка на страницы. <code>Paginator</code> выводит восемь рейсов на страницу, а ссылки навигации сохраняют параметры поиска и фильтров. Время на табло показывается по Москве: для вылета берётся время отправления, для прилёта — время прибытия.</p>
+<div class="highlight"><pre><span></span><code><span class="n">page</span> <span class="o">=</span> <span class="n">Paginator</span><span class="p">(</span><span class="n">flights</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">get_page</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">GET</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"page"</span><span class="p">))</span>
+<span class="n">params</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">GET</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">params</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"page"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>В Jinja2 сотруднику показывается ссылка на список пассажиров. Сам обработчик также проверяет <code>is_staff</code> и возвращает 403 при обращении без нужных прав. При редактировании и удалении бронь ищется по ID и текущему пассажиру.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">{%</span> <span class="k">if</span> <span class="nv">request.user.is_staff</span> <span class="cp">%}</span>
+<span class="x">    &lt;a class="secondary" href="</span><span class="cp">{{</span> <span class="nv">url</span><span class="o">(</span><span class="s1">'passengers'</span><span class="o">,</span> <span class="nv">args</span><span class="o">=[</span><span class="nv">flight.id</span><span class="o">])</span> <span class="cp">}}</span><span class="x">"&gt;Пассажиры рейса&lt;/a&gt;</span>
+<span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+</code></pre></div>
+<p>При сохранении отзыва обработчик записывает текущего пользователя и дату рейса из расписания. Пользователь вводит текст и оценку через форму.</p>
+<div class="highlight"><pre><span></span><code><span class="n">review</span> <span class="o">=</span> <span class="n">form</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">commit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">review</span><span class="o">.</span><span class="n">flight</span> <span class="o">=</span> <span class="n">flight</span>
+<span class="n">review</span><span class="o">.</span><span class="n">author</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span>
+<span class="n">review</span><span class="o">.</span><span class="n">flight_date</span> <span class="o">=</span> <span class="n">timezone</span><span class="o">.</span><span class="n">localdate</span><span class="p">(</span><span class="n">flight</span><span class="o">.</span><span class="n">board_time</span><span class="p">)</span>
+<span class="n">review</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+</code></pre></div>
+<h3 id="_5">Проверка в браузере</h3>
+<p>На табло загружено 16 демонстрационных рейсов. Поиск по авиакомпании «Северная линия» оставляет две страницы результатов. При переходе на вторую страницу поисковый запрос остаётся в форме. При выборе типа «Вылет» в таблице видны рейсы только этого типа.</p>
+<p><img alt="Главная страница табло с формой поиска и фильтрами" src="../images/flight-board.png" /></p>
+<p><em>Рисунок 6 — Табло рейсов.</em></p>
+<p><img alt="Вторая страница результатов поиска по авиакомпании Северная линия" src="../images/flight-pagination.png" /></p>
+<p><em>Рисунок 7 — Вторая страница результатов поиска с сохранённым запросом.</em></p>
+<p><img alt="Табло с фильтром Вылет" src="../images/flight-filter.png" /></p>
+<p><em>Рисунок 8 — Фильтрация табло по типу рейса.</em></p>
+<p>Для рейса SL301 Санкт-Петербург — Казань забронировано место. После изменения брони в личном кабинете отображалось место 11 и статус «Ожидает регистрации». При наличии одной брони в карточке рейса отображалось 59 свободных мест. На странице рейса опубликован отзыв с оценкой 9 из 10, датой рейса и именем автора.</p>
+<p><img alt="Изменённая бронь рейса SL301 с местом 11" src="../images/flight-booking-updated.png" /></p>
+<p><em>Рисунок 9 — Результат редактирования брони в личном кабинете.</em></p>
+<p><img alt="Карточка рейса SL301 с опубликованным отзывом" src="../images/flight-review.png" /></p>
+<p><em>Рисунок 10 — Карточка рейса и опубликованный отзыв.</em></p>
+<p>После регистрации через Django Admin в таблице пассажиров рейса SL301 появились статус регистрации и номер билета <code>TEST-SL301-14</code>. Номер билета и номер места хранятся отдельно. Пассажир увидел этот же номер билета в личном кабинете.</p>
+<p><img alt="Таблица пассажиров рейса SL301, место 11 и номер билета" src="../images/flight-passengers.png" /></p>
+<p><em>Рисунок 11 — Служебная таблица пассажиров выбранного рейса на сайте.</em></p>
+<p><img alt="Личный кабинет со статусом регистрации и номером билета" src="../images/flight-ticket.png" /></p>
+<p><em>Рисунок 12 — Результат регистрации в личном кабинете пассажира.</em></p>
+<p>В конце сценария пассажир подтвердил удаление брони. После этого запись исчезла из списка. Дополнительно на PostgreSQL проверены отказ при выборе занятого места, запрет доступа к чужой брони и проверка прав на таблицу пассажиров.</p>
+<p><img alt="Подтверждение удаления брони" src="../images/flight-delete-confirm.png" /></p>
+<p><em>Рисунок 13 — Подтверждение удаления брони.</em></p>
+<p><img alt="Пустой список после удаления брони" src="../images/flight-delete-result.png" /></p>
+<p><em>Рисунок 14 — Результат удаления в личном кабинете.</em></p>
+<h2 id="_6">Вывод</h2>
+<p>В учебном проекте реализованы модели со связями, админка, представления на основе функций и классов, формы и расширенная модель пользователя. В индивидуальной части разработано табло рейсов на Django, Jinja2 и PostgreSQL. Проверены создание и изменение брони, отзыв о рейсе, регистрация пассажира с номером билета и удаление брони. Доступ к данным разделён между пассажиром и сотрудником.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
