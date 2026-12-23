@@ -21,7 +21,7 @@
     
     
       
-        <title>Модель БД для ЛР № 3 - Веб-программирование. Зимин Михаил. K3341</title>
+        <title>Модель базы данных для ЛР № 3 (Зимин Михаил)</title>
       
     
     
@@ -519,7 +519,7 @@
 
 <h1 id="no-3">Модель базы данных для лабораторной работы № 3</h1>
 <p><strong>Зимин Михаил · K3341</strong><br />
-<strong>Индивидуальная тема</strong> — табло рейсов и бронирование мест. Продолжение лабораторной работы № 2.</p>
+Индивидуальная тема «Табло рейсов и бронирование мест» продолжает лабораторную работу № 2.</p>
 <h2 id="1">1. Назначение и сценарии</h2>
 <p>Сервис показывает вылеты и прилёты выбранного аэропорта. Пассажир выбирает рейс и место, регистрируется на рейс и получает номер билета. После прилёта он может оставить отзыв. Например, на рейсе из Пулково в Домодедово место 12 можно забронировать один раз, а остальные пассажиры увидят его занятым.</p>
 <p>План реализации предусматривает PostgreSQL для хранения данных, Django REST Framework для API и Djoser для регистрации, входа по токену и получения профиля.</p>
@@ -547,40 +547,47 @@
 </table>
 <h2 id="2-er-">2. ER-диаграмма</h2>
 <p><img alt="ER-диаграмма. Аэропорт связан с рейсом как пункт вылета и прилёта. Авиакомпания выполняет рейсы. Пользователь связан с рейсом через бронь и через отзыв." src="../img/flight-board-er.svg" /></p>
-<p><strong>PK</strong> — первичный ключ записи. <strong>FK</strong> — ссылка на запись другой таблицы. Обозначение <strong>1 → 0…N</strong> означает, что одна основная запись может иметь сколько угодно связанных записей, включая ни одной.</p>
+<p>Метка <strong>PK</strong> обозначает первичный ключ, который однозначно определяет запись в таблице. Метка <strong>FK</strong> обозначает внешний ключ, который ссылается на запись другой таблицы. Обозначение <strong>1 → 0…N</strong> показывает, что у одной записи может быть любое число связанных записей, включая ноль.</p>
 <h2 id="3">3. Таблицы и поля</h2>
 <p>У каждой таблицы есть первичный ключ <code>id</code>. Колонки вида <code>*_id</code> содержат внешние ключи. Поля обязательны, кроме явно отмеченных.</p>
 <table>
 <thead>
 <tr>
 <th>Таблица</th>
-<th>Поля и назначение</th>
+<th>Назначение</th>
+<th>Поля</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>Airport</code> — аэропорт</td>
-<td><code>iata_code</code> — уникальный трёхбуквенный код, <code>name</code> — название, <code>city</code> — город.</td>
+<td><code>Airport</code></td>
+<td>Аэропорт</td>
+<td>Уникальный трёхбуквенный код (<code>iata_code</code>), название (<code>name</code>) и город (<code>city</code>).</td>
 </tr>
 <tr>
-<td><code>Airline</code> — авиакомпания</td>
-<td><code>code</code> — уникальный код, <code>name</code> — название.</td>
+<td><code>Airline</code></td>
+<td>Авиакомпания</td>
+<td>Уникальный код (<code>code</code>) и название (<code>name</code>).</td>
 </tr>
 <tr>
-<td><code>Flight</code> — конкретный рейс</td>
-<td><code>number</code> — номер, <code>airline_id</code> — авиакомпания, <code>origin_id</code> и <code>destination_id</code> — аэропорты вылета и прилёта, <code>departure_at</code> и <code>arrival_at</code> — дата и время, <code>departure_gate</code> — выход на посадку (может отсутствовать), <code>status</code> — запланирован, задержан, вылетел, прибыл или отменён.</td>
+<td><code>Flight</code></td>
+<td>Конкретный рейс</td>
+<td>Номер (<code>number</code>), авиакомпания (<code>airline_id</code>), аэропорты вылета (<code>origin_id</code>) и прилёта (<code>destination_id</code>), даты и время вылета (<code>departure_at</code>) и прилёта (<code>arrival_at</code>), выход на посадку (<code>departure_gate</code>, если назначен). Поле <code>status</code> хранит один из статусов «запланирован», «задержан», «вылетел», «прибыл», «отменён».</td>
 </tr>
 <tr>
-<td><code>User</code> — пользователь</td>
-<td>Модель наследует <code>AbstractUser</code> Django и добавляет <code>phone_number</code> — контактный телефон (необязательный). <code>username</code> — уникальный логин, <code>email</code> — адрес, <code>first_name</code> и <code>last_name</code> — имя и фамилия (могут отсутствовать), <code>password</code> — хеш пароля, <code>is_staff</code> — признак сотрудника.</td>
+<td><code>User</code></td>
+<td>Пользователь</td>
+<td>Модель наследует <code>AbstractUser</code> Django и добавляет необязательный контактный телефон (<code>phone_number</code>). Встроенные поля хранят уникальный логин (<code>username</code>), электронную почту (<code>email</code>), имя и фамилию (<code>first_name</code> и <code>last_name</code>, если указаны), хеш пароля (<code>password</code>) и признак сотрудника (<code>is_staff</code>).</td>
 </tr>
 <tr>
-<td><code>Reservation</code> — бронь</td>
-<td><code>flight_id</code> — рейс, <code>passenger_id</code> — пользователь, <code>seat_number</code> — номер места, <code>status</code> — состояние брони, <code>created_at</code> — время создания, <code>checked_in_at</code> — момент регистрации, <code>cancelled_at</code> — момент отмены, <code>ticket_number</code> — уникальный номер билета. Даты регистрации, отмены и номер билета заполняются при соответствующей операции.</td>
+<td><code>Reservation</code></td>
+<td>Бронь</td>
+<td>Рейс (<code>flight_id</code>), пассажир (<code>passenger_id</code>), номер места (<code>seat_number</code>), статус (<code>status</code>) и время создания (<code>created_at</code>). При регистрации записываются её время (<code>checked_in_at</code>) и уникальный номер билета (<code>ticket_number</code>). При отмене записывается её время (<code>cancelled_at</code>).</td>
 </tr>
 <tr>
-<td><code>Review</code> — отзыв</td>
-<td><code>flight_id</code> — рейс, <code>author_id</code> — пользователь, <code>rating</code> — целая оценка от 1 до 10, <code>text</code> — текст, <code>created_at</code> — дата и время публикации.</td>
+<td><code>Review</code></td>
+<td>Отзыв</td>
+<td>Рейс (<code>flight_id</code>), автор (<code>author_id</code>), целая оценка от 1 до 10 (<code>rating</code>), текст (<code>text</code>) и время публикации (<code>created_at</code>).</td>
 </tr>
 </tbody>
 </table>
@@ -601,15 +608,15 @@
 </thead>
 <tbody>
 <tr>
-<td><code>booked</code> — создана</td>
+<td>Бронь создана (<code>booked</code>)</td>
 <td>Пассажир может сменить место, зарегистрироваться или отменить бронь. Место занято.</td>
 </tr>
 <tr>
-<td><code>checked_in</code> — зарегистрирована</td>
+<td>Регистрация пройдена (<code>checked_in</code>)</td>
 <td>Сохраняются время регистрации и номер билета. Место занято. Билет действует при выполнении рейса.</td>
 </tr>
 <tr>
-<td><code>cancelled</code> — отменена</td>
+<td>Бронь отменена (<code>cancelled</code>)</td>
 <td>Сохраняется время отмены. Место свободно для новой брони.</td>
 </tr>
 </tbody>
