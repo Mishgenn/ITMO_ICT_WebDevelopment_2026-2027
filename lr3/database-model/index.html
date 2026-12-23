@@ -1,0 +1,697 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../../lr2/report/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Модель БД для ЛР № 3 - Веб-программирование. Зимин Михаил. K3341</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#no-3" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../.." title="Веб-программирование. Зимин Михаил. K3341" class="md-header__button md-logo" aria-label="Веб-программирование. Зимин Михаил. K3341" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Веб-программирование. Зимин Михаил. K3341
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Модель БД для ЛР № 3
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Веб-программирование. Зимин Михаил. K3341" class="md-nav__button md-logo" aria-label="Веб-программирование. Зимин Михаил. K3341" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Веб-программирование. Зимин Михаил. K3341
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lr1/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт по ЛР № 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lr2/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт по ЛР № 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Модель БД для ЛР № 3
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Модель БД для ЛР № 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Назначение и сценарии
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-er-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. ER-диаграмма
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Таблицы и поля
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Связи и правила
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Вложенные данные в API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Аналитические запросы
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Назначение и сценарии
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-er-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. ER-диаграмма
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Таблицы и поля
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Связи и правила
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Вложенные данные в API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Аналитические запросы
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="no-3">Модель базы данных для лабораторной работы № 3</h1>
+<p><strong>Зимин Михаил · K3341</strong><br />
+<strong>Индивидуальная тема</strong> — табло рейсов и бронирование мест. Продолжение лабораторной работы № 2.</p>
+<h2 id="1">1. Назначение и сценарии</h2>
+<p>Сервис показывает вылеты и прилёты выбранного аэропорта. Пассажир выбирает рейс и место, регистрируется на рейс и получает номер билета. После прилёта он может оставить отзыв. Например, на рейсе из Пулково в Домодедово место 12 можно забронировать один раз, а остальные пассажиры увидят его занятым.</p>
+<p>План реализации предусматривает PostgreSQL для хранения данных, Django REST Framework для API и Djoser для регистрации, входа по токену и получения профиля.</p>
+<table>
+<thead>
+<tr>
+<th>Роль</th>
+<th>Действия</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Посетитель</td>
+<td>Просматривает табло и карточку рейса, фильтрует рейсы по аэропорту, направлению, дате, авиакомпании и статусу. Видит число свободных мест и отзывы.</td>
+</tr>
+<tr>
+<td>Пассажир</td>
+<td>Создаёт аккаунт, входит по токену и получает данные своего профиля. Создаёт, просматривает, изменяет и отменяет собственные брони до регистрации на рейс. Регистрируется на рейс, получает номер билета и управляет своими отзывами.</td>
+</tr>
+<tr>
+<td>Сотрудник</td>
+<td>Ведёт справочники аэропортов и авиакомпаний, добавляет и редактирует рейсы, обновляет их статусы, удаляет ошибочно созданные рейсы без связанных записей. Смотрит список пассажиров и сводки.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-er-">2. ER-диаграмма</h2>
+<p><img alt="ER-диаграмма. Аэропорт связан с рейсом как пункт вылета и прилёта. Авиакомпания выполняет рейсы. Пользователь связан с рейсом через бронь и через отзыв." src="../img/flight-board-er.svg" /></p>
+<p><strong>PK</strong> — первичный ключ записи. <strong>FK</strong> — ссылка на запись другой таблицы. Обозначение <strong>1 → 0…N</strong> означает, что одна основная запись может иметь сколько угодно связанных записей, включая ни одной.</p>
+<h2 id="3">3. Таблицы и поля</h2>
+<p>У каждой таблицы есть первичный ключ <code>id</code>. Колонки вида <code>*_id</code> содержат внешние ключи. Поля обязательны, кроме явно отмеченных.</p>
+<table>
+<thead>
+<tr>
+<th>Таблица</th>
+<th>Поля и назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Airport</code> — аэропорт</td>
+<td><code>iata_code</code> — уникальный трёхбуквенный код, <code>name</code> — название, <code>city</code> — город.</td>
+</tr>
+<tr>
+<td><code>Airline</code> — авиакомпания</td>
+<td><code>code</code> — уникальный код, <code>name</code> — название.</td>
+</tr>
+<tr>
+<td><code>Flight</code> — конкретный рейс</td>
+<td><code>number</code> — номер, <code>airline_id</code> — авиакомпания, <code>origin_id</code> и <code>destination_id</code> — аэропорты вылета и прилёта, <code>departure_at</code> и <code>arrival_at</code> — дата и время, <code>departure_gate</code> — выход на посадку (может отсутствовать), <code>status</code> — запланирован, задержан, вылетел, прибыл или отменён.</td>
+</tr>
+<tr>
+<td><code>User</code> — учётная запись Django</td>
+<td><code>username</code> — уникальный логин, <code>email</code> — адрес, <code>first_name</code> и <code>last_name</code> — имя и фамилия (могут отсутствовать), <code>password</code> — хеш пароля, <code>is_staff</code> — признак сотрудника.</td>
+</tr>
+<tr>
+<td><code>Reservation</code> — бронь</td>
+<td><code>flight_id</code> — рейс, <code>passenger_id</code> — пользователь, <code>seat_number</code> — номер места, <code>created_at</code> — время создания, <code>checked_in_at</code> — момент регистрации на рейс, <code>ticket_number</code> — уникальный номер билета. Два последних поля отсутствуют до регистрации.</td>
+</tr>
+<tr>
+<td><code>Review</code> — отзыв</td>
+<td><code>flight_id</code> — рейс, <code>author_id</code> — пользователь, <code>rating</code> — целая оценка от 1 до 10, <code>text</code> — текст, <code>created_at</code> — дата и время публикации.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">4. Связи и правила</h2>
+<ul>
+<li>У рейса одна авиакомпания, один аэропорт вылета и один аэропорт прилёта. У каждого аэропорта могут быть свои списки входящих и исходящих рейсов. Аэропорты вылета и прилёта различаются, время прилёта позже времени вылета. Пара «номер рейса и время вылета» уникальна.</li>
+<li>Рейсы и пассажиры связаны отношением <strong>многие ко многим</strong> через <code>Reservation</code>. В ней хранится номер места и результат регистрации. Один пассажир может бронировать разные рейсы, а на одном рейсе могут бронировать места разные пассажиры.</li>
+<li>На каждом рейсе предусмотрено 60 мест. Пары «рейс и место» и «рейс и пассажир» уникальны. Бронировать место и регистрироваться можно до вылета запланированного или задержанного рейса. При регистрации фиксируется время и выдаётся билет. Смена места и отмена доступны до регистрации.</li>
+<li>У каждого отзыва один автор и один рейс. На рейс можно оставить один отзыв от пользователя. Отзыв публикуется после перехода рейса в статус «прибыл», если у автора есть регистрация на этот рейс.</li>
+<li>Ограничения на диапазоны, даты и уникальность хранятся в PostgreSQL. Проверки доступа, статуса рейса и права на отзыв выполняются в логике API.</li>
+</ul>
+<h2 id="5-api">5. Вложенные данные в API</h2>
+<table>
+<thead>
+<tr>
+<th>Запрос</th>
+<th>Что возвращает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/flights/{id}/</code></td>
+<td>Карточку рейса со списком отзывов. Один рейс связан со многими отзывами.</td>
+</tr>
+<tr>
+<td><code>GET /api/flights/{id}/passengers/</code></td>
+<td>Карточку рейса со списком пассажиров и их мест через <code>Reservation</code>. Это связь многие ко многим. Запрос доступен сотруднику.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6">6. Аналитические запросы</h2>
+<table>
+<thead>
+<tr>
+<th>Запрос</th>
+<th>Расчёт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Заполненность рейса</td>
+<td>Число забронированных и свободных мест, процент заполнения. Свободные места — 60 минус число броней. Например, 18 броней дают 42 свободных места и 30% заполнения.</td>
+</tr>
+<tr>
+<td>Сводка рейсов по авиакомпаниям за период</td>
+<td>Количество рейсов каждой авиакомпании по статусам. Период определяется по времени вылета.</td>
+</tr>
+<tr>
+<td>Самые популярные направления из аэропорта за период</td>
+<td>Группировка по аэропорту назначения и подсчёт броней на рейсах, вылетающих в заданном интервале. Отменённые рейсы исключаются, результаты сортируются по числу броней.</td>
+</tr>
+<tr>
+<td>Рейтинг авиакомпаний</td>
+<td>Средняя оценка и число отзывов по каждой авиакомпании. Учитываются отзывы по её рейсам. Компании без отзывов отображаются без средней оценки.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
